@@ -205,11 +205,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const card = document.createElement('div');
                     card.className = 'kanban-card ' + (task.status === 'Done' ? 'opacity-muted' : '');
                     card.innerHTML = `
-                        <span class="badge ${priorityClass}">${task.priority}</span>
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <span class="badge ${priorityClass}">${task.priority}</span>
+                            <input type="checkbox" class="task-checkbox" data-id="${task.id}" ${task.status === 'Done' ? 'checked disabled' : ''} style="cursor: pointer; width: 16px; height: 16px;">
+                        </div>
                         <h4>${task.title}</h4>
                         <p>${task.eventName}</p>
-                        <div class="card-footer">
-                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(task.assigneeName)}" alt="User">
+                        <div class="card-footer" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(task.assigneeName.split(' ')[0])}&background=random" alt="User">
+                                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">${task.assigneeName}</span>
+                            </div>
                             <span class="due-date"><i class="ri-calendar-line"></i> ${task.dueDate}</span>
                         </div>
                     `;
@@ -221,6 +227,28 @@ document.addEventListener('DOMContentLoaded', () => {
                     const countSpan = col.querySelector('.count');
                     const cardsCount = col.querySelectorAll('.kanban-card').length;
                     if(countSpan) countSpan.textContent = cardsCount;
+                });
+
+                // Bind Checkbox events
+                document.querySelectorAll('.task-checkbox').forEach(chk => {
+                    chk.addEventListener('change', async (e) => {
+                        const taskId = e.target.getAttribute('data-id');
+                        if (e.target.checked) {
+                            try {
+                                const response = await fetch(`${API_BASE_URL}/tasks/${taskId}/status`, {
+                                    method: 'PUT',
+                                    headers: { 'Content-Type': 'text/plain' },
+                                    body: "Done"
+                                });
+                                if (response.ok) {
+                                    fetchTasks(); // refresh board
+                                    fetchDashboardStats(); // refresh dashboard stats
+                                }
+                            } catch (error) {
+                                console.error('Error updating task status', error);
+                            }
+                        }
+                    });
                 });
             }
         } catch(error) {

@@ -103,30 +103,57 @@ public class DataInitializer {
             if (taskRepository.count() == 0) {
                 EventTask t1 = new EventTask();
                 t1.setTitle("Finalize Guest List");
-                t1.setEventName("Spectra Cultural Fest");
+                t1.setEventName("Hackathon-code league 1.0");
                 t1.setPriority("High");
-                t1.setAssigneeName("John Doe");
-                t1.setDueDate("Oct 18");
+                t1.setAssigneeName("John Doe (Coordinator)");
+                t1.setDueDate("Nov 05");
                 t1.setStatus("To Do");
                 taskRepository.save(t1);
 
                 EventTask t2 = new EventTask();
                 t2.setTitle("Print Banners & Posters");
-                t2.setEventName("Tech Symposium 2026");
+                t2.setEventName("Techcruch- Technical event");
                 t2.setPriority("High");
-                t2.setAssigneeName("Mark Lee");
-                t2.setDueDate("Oct 10");
+                t2.setAssigneeName("Mark Lee (Design Lead)");
+                t2.setDueDate("Nov 10");
                 t2.setStatus("In Progress");
                 taskRepository.save(t2);
 
                 EventTask t3 = new EventTask();
                 t3.setTitle("Book Auditorium");
-                t3.setEventName("Tech Symposium 2026");
+                t3.setEventName("AI/ML Workshop");
                 t3.setPriority("Low");
-                t3.setAssigneeName("Sarah W");
+                t3.setAssigneeName("Sarah W (Logistics)");
                 t3.setDueDate("Completed");
                 t3.setStatus("Done");
                 taskRepository.save(t3);
+
+                EventTask t4 = new EventTask();
+                t4.setTitle("Order Catering");
+                t4.setEventName("Alumni Meet");
+                t4.setPriority("Medium");
+                t4.setAssigneeName("David Kim (Food Manager)");
+                t4.setDueDate("Dec 10");
+                t4.setStatus("To Do");
+                taskRepository.save(t4);
+
+                EventTask t5 = new EventTask();
+                t5.setTitle("Setup PA System");
+                t5.setEventName("Industry symposium");
+                t5.setPriority("High");
+                t5.setAssigneeName("Alex G (Tech Support)");
+                t5.setDueDate("Dec 18");
+                t5.setStatus("In Progress");
+                taskRepository.save(t5);
+
+                EventTask t6 = new EventTask();
+                t6.setTitle("Send Invitations");
+                t6.setEventName("Faculty Deveploment program Workshop");
+                t6.setPriority("Medium");
+                t6.setAssigneeName("Emily R (PR Head)");
+                t6.setDueDate("Nov 12");
+                t6.setStatus("To Do");
+                taskRepository.save(t6);
             }
 
             // Add participants
@@ -134,10 +161,42 @@ public class DataInitializer {
                 Participant p1 = new Participant();
                 p1.setName("Alex Johnson");
                 p1.setEmail("alex.j@student.edu");
-                p1.setEventRegistered("Tech Symposium 2026");
-                p1.setRegistrationDate("Oct 01, 2026");
+                p1.setEventRegistered("Techcruch- Technical event");
+                p1.setRegistrationDate("Nov 01, 2026");
                 p1.setStatus("Confirmed");
                 participantRepository.save(p1);
+
+                Participant p2 = new Participant();
+                p2.setName("Priya Sharma");
+                p2.setEmail("priya.s@student.edu");
+                p2.setEventRegistered("Hackathon-code league 1.0");
+                p2.setRegistrationDate("Oct 28, 2026");
+                p2.setStatus("Pending");
+                participantRepository.save(p2);
+
+                Participant p3 = new Participant();
+                p3.setName("Michael Chen");
+                p3.setEmail("m.chen@student.edu");
+                p3.setEventRegistered("AI/ML Workshop");
+                p3.setRegistrationDate("Nov 05, 2026");
+                p3.setStatus("Confirmed");
+                participantRepository.save(p3);
+
+                Participant p4 = new Participant();
+                p4.setName("Samantha Davis");
+                p4.setEmail("sdavis@student.edu");
+                p4.setEventRegistered("oracle Workshop");
+                p4.setRegistrationDate("Nov 10, 2026");
+                p4.setStatus("Waitlisted");
+                participantRepository.save(p4);
+
+                Participant p5 = new Participant();
+                p5.setName("Rohit Verma");
+                p5.setEmail("rverma@alumni.edu");
+                p5.setEventRegistered("Alumni Meet");
+                p5.setRegistrationDate("Dec 01, 2026");
+                p5.setStatus("Confirmed");
+                participantRepository.save(p5);
             }
         };
     }
